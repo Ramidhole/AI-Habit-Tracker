@@ -42,17 +42,10 @@ app.use(express.json({limit: "1mb"}));
     res.json({ status: "ok", time: new Date().toISOString() })
   })
 
-  
-  
-
-
-
 app.use(notFound);
 app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
-
-
 
 connectDB().then(() => {
     app.listen(PORT, () => {
