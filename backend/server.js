@@ -43,9 +43,7 @@ app.use(express.json({limit: "1mb"}));
   })
 
   
-  app.get("/user/health/status", (req, res) => {
-    res.json({ status: "ok", time: new Date().toISOString() })
-  })
+  
 
 
 
