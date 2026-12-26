@@ -46,7 +46,6 @@ userSchema.pre("save", async function(next){
 
 })
 
-
 userSchema.methods.matchPassword = function(plain){
     return bcrypt.compare(plain, this.password);
 
@@ -58,7 +57,6 @@ userSchema.methods.toJSON = function () {
     delete obj.password;
     return obj;
 };
-
 
 export default mongoose.model ("User", userSchema);
 
