@@ -42,6 +42,12 @@ app.use(express.json({limit: "1mb"}));
     res.json({ status: "ok", time: new Date().toISOString() })
   })
 
+  
+  app.get("/user/health/status", (req, res) => {
+    res.json({ status: "ok", time: new Date().toISOString() })
+  })
+
+
 
 app.use(notFound);
 app.use(errorHandler);
@@ -55,6 +61,5 @@ connectDB().then(() => {
         console.log(`Server running on http://localhost:${PORT}`);
     });
 
-  
 });
 
