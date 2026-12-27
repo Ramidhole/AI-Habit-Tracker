@@ -44,3 +44,21 @@ const signToken =(id)=>
             }
         };
     
+             export const loginUser = async (req,res) =>{
+            try{
+                const {email,password}=req.body;    
+                if(!email || !password){
+                    return res.status(400).json({message:"email and password required"})
+                }
+
+                const user = await User.findOne({email:email.toLowerCase()});
+                if(!user||!(await user.matchPassword(password))){
+                    return res.status(401).json({message:"Invalid email or password"})
+                }
+
+                const token = signToken(user._id);
+                res.status(200).json({user, token});    
+            }
+            catch(error){
+                res.status(500).json({message:error.message})            }
+        };
