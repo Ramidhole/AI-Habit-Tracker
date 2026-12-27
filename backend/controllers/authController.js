@@ -14,7 +14,7 @@ const signToken =(id)=>
                 const {name,email,password}=req.body;
 
                 if(!name || !email || !password){
-                    return res.status(400).json({message:"name email and password required"})
+                    return res.status(400).json({message:"name, email and password required"})
                 }
 
                 if(password.length<6){
@@ -43,6 +43,4 @@ const signToken =(id)=>
                 res.status(500).json({message:"Error registering user", error})
             }
         };
-
-        
     
