@@ -1,7 +1,8 @@
 import{registerUser,loginUser,getMe,updateProfile} from "../controllers/authController.js";
 import {protect} from "../middleware/auth.js"
+import express from "express"
 
-const router = XPathExpression.Router()
+const router = express.Router()
 
 router.post("/register",registerUser)
 router.post("/login",loginUser)

@@ -5,6 +5,8 @@ dns.setServers(["8.8.8.8", "1.1.1.1"])
 import express from "express";
 import cors from "cors";
 
+import authRoutes from "./routes/authRoute.js"
+
 import { connectDB } from "./config/db.js";
 import { notFound, errorHandler } from "./middleware/errorHandler.js";
 
@@ -42,6 +44,7 @@ app.use(express.json({limit: "1mb"}));
     res.json({ status: "ok", time: new Date().toISOString() })
   })
 
+app.use("/api/auth",authRoutes)
 app.use(notFound);
 app.use(errorHandler);
 
@@ -53,4 +56,5 @@ connectDB().then(() => {
     });
 
 });
+
 
