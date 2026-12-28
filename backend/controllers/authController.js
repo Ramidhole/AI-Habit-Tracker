@@ -62,3 +62,26 @@ const signToken =(id)=>
             catch(error){
                 res.status(500).json({message:error.message})            }
         };
+
+        export const getMe = async (req,res) =>{
+            res.json({user:req.user});
+        }
+
+        export const updateProfile = async(req,res)=>{
+
+            try{
+                const {name,morningMotivation} =req.body;
+                const user =await User.findById(req.user._id);
+                if(name !== undefined){
+                    user.name=name;
+                    user.avatar=name.charAt(0).toUpperCase();
+                }
+                if(morningMotivation !== undefined){
+                    user.morningMotivation=morningMotivation;
+                }
+                await user.save();
+                res.json({user});
+            } catch (error) {
+                res.status(500).json({message:error.message});      
+            }
+        }
