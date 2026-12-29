@@ -31,4 +31,11 @@ const habitLogSchema = new mongoose.Schema({
 {
     timestamps:true
 }
+);
+
+habitLogSchema.index(
+    {userId:1,habitId:1,completedDate:1},
+    {unique:true},
 )
+
+export default mongoose.model("HabitLog",habitLogSchema)
