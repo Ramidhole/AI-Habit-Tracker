@@ -15,3 +15,22 @@ export const getHabits = async(req,res)=>{
         res.status(500).json({ message: error.message });
     }
 };
+
+
+export const createHabit = async(req,res)=>{
+    try{
+        const{
+            name,
+            description,
+            category,
+            frequency,
+            targetDays,
+            color,
+            icon,} = req.body;
+
+            if(!name){
+                return res.status(400).json({message:"Habit name is required"});
+        }
+
+        
+    }
