@@ -59,10 +59,22 @@ export const updateHabit = async(req,res)=>{
             return res.status(404).json({message:"Habit not found"});
         }
         const fieldsToUpdate = ["name","description","category","frequency","targetDays","color","icon","order"];
+
+
+        for(const field of fieldsToUpdate){
+            if(req.body[field]!==undefined){
+                habit[field]=req.body[field];
+            }
+
+            await habit.save();
+            res.json(habit);
+        }
+
+
     }
 
-    catch{
-
+    catch(error) {
+        res.status(500).json({ message: error.message });
     }
 
 }
