@@ -49,4 +49,21 @@ export const createHabit = async(req,res)=>{
     } catch (error) {
         res.status(500).json({ message: error.message });   
     }
+};
+
+export const updateHabit = async(req,res)=>{
+    try{
+
+        const habit = await Habit.findOne({_id:req.params.id,userId:req.user._id});
+        if(!habit){
+            return res.status(404).json({message:"Habit not found"});
+        }
+        const fieldsToUpdate = ["name","description","category","frequency","targetDays","color","icon","order"];
+    }
+
+    catch{
+
+    }
+
 }
+
