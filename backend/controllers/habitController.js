@@ -65,10 +65,10 @@ export const updateHabit = async(req,res)=>{
             if(req.body[field]!==undefined){
                 habit[field]=req.body[field];
             }
-
-            await habit.save();
-            res.json(habit);
         }
+
+        await habit.save();
+        res.json(habit);
 
 
     }
@@ -83,7 +83,7 @@ export const deleteHabit = async (req ,res) =>{
     try {
 
         const habit = await Habit.findOneAndDelete({
-            _id:req.param.id,
+            _id:req.params.id,
             userId:req.user._id,
 
         })
@@ -112,7 +112,7 @@ export const archiveHabbit = async(req,res)=>{
         })
 
         if(!habit){
-            return res.status(500).json({message:"habit not found"});
+            return res.status(404).json({message:"Habit not found"});
 
         }
 
@@ -137,7 +137,7 @@ export const reorderHabits = async(req,res)=>{
             return res.status(400).json({message:"order must be an array"})
         }
         
-await promise.all(
+await Promise.all(
     order.map((id,idx)=>
         Habit.updateOne(
             {_id:id,userId:req.user._id},
